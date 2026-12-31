@@ -35,7 +35,7 @@ function renderSolution() {
   }
   if (!plan.count) $('changes').textContent = 'No screw changes in the modeled result.';
   const goal = mode === 'focal'
-    ? 'Tightest screw grouping around the target hole'
+    ? 'Fewest screw changes, grouped as tightly as possible around the target hole'
     : 'Fewest screw changes';
   $('status').textContent = plan.within
     ? goal + ' within ' + tolerance.toFixed(2) + ' g, using the modeled symmetric positions.'
@@ -81,5 +81,6 @@ $('form').addEventListener('submit', async event => {
 for(const input of document.querySelectorAll('input'))input.addEventListener('input',()=>{$('results').hidden=true;});
 $('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'N1 Balance',url:location.href});else{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied';}}catch(e){if(e.name!=='AbortError')$('message').textContent='Copy the app address from your browser to share it.';}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='Offline ready').catch(()=>$('offline').textContent='Offline unavailable — open hosted link');}else $('offline').textContent='Open hosted link for offline setup';
+
 
 
